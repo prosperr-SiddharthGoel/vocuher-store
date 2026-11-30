@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://glorifier-fondue-snaking.ngrok-free.dev/api/:path*"
+      "destination": "https://vocuher-store.onrender.com/api/:path*"
     },
     {
       "source": "/:path*",
