@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Prosperr Benefits",
+    "slug": "prosperr-voucher-store",
+    "scheme": "prosperrbenefits",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "bundleIdentifier": "com.prosperr.voucherstore.demo",
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.prosperr.voucherstore.demo"
+    },
+    "plugins": ["expo-dev-client", "./plugins/withUpiPayments"]
+  }
+}
