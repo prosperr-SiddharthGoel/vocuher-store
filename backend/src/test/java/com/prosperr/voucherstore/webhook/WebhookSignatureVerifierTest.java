@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 class WebhookSignatureVerifierTest {
     private static HubbleProperties withSecret(String secret) {
-        return new HubbleProperties("staging", null, null, "c", "a", secret, null, null, null, null, null);
+        return new HubbleProperties("staging", null, null, "c", "a", secret, null, null, null, null, null, null);
     }
 
     @Test

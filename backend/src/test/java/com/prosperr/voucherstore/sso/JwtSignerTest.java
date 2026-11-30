@@ -32,7 +32,7 @@ class JwtSignerTest {
     }
 
     static HubbleProperties properties(String clientId) {
-        return new HubbleProperties("staging", null, null, clientId, "app-secret", "hook-secret", null, null, null, null, null);
+        return new HubbleProperties("staging", null, null, clientId, "app-secret", "hook-secret", null, null, null, null, null, null);
     }
 
     @Test
@@ -78,5 +78,18 @@ class JwtSignerTest {
         assertThatThrownBy(() -> PemKeys.parseRsaPrivateKey("-----BEGIN RSA PRIVATE KEY-----\nAAAA\n-----END RSA PRIVATE KEY-----"))
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageContaining("pkcs8");
+    }
+
+    @Test
+    void loadsInlineKeyFromEnvironmentWithRealOrEscapedNewlines() {
+        String pem = "-----BEGIN PRIVATE KEY-----\n"
+                + Base64.getMimeEncoder(64, "\n".getBytes()).encodeToString(keyPair.getPrivate().getEncoded())
+                + "\n-----END PRIVATE KEY-----\n";
+        java.math.BigInteger expected = ((RSAPrivateKey) keyPair.getPrivate()).getModulus();
+        for (String value : new String[] {pem, pem.replace("\n", "\\n")}) {
+            HubbleProperties inline = new HubbleProperties("staging", null, null, "c", "a", "w", null, value,
+                    "does/not/exist.pem", null, null, null);
+            assertThat(JwtSigner.loadKey(inline).getModulus()).isEqualTo(expected);
+        }
     }
 }

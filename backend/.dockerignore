@@ -1,0 +1,9 @@
+# Never put secrets or local state into the image
+.env
+.env.*
+keys/
+data/
+target/
+scripts/
+*.iml
+.idea/

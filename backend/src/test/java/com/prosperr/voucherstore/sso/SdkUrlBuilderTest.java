@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class SdkUrlBuilderTest {
     private final SdkUrlBuilder builder = new SdkUrlBuilder(new HubbleProperties(
-            "staging", "https://sdk.dev.myhubble.money/", null, "client 1", "s+cret&=", "w", null, null, null, null, null));
+            "staging", "https://sdk.dev.myhubble.money/", null, "client 1", "s+cret&=", "w", null, null, null, null, null, null));
 
     @Test
     void buildsHomeUrlWithEncodedCredentials() {

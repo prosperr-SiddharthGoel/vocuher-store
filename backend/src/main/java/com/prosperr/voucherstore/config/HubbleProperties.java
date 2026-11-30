@@ -12,7 +12,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param appSecret            Hubble appSecret; passed to the SDK URL so it can load its config
  * @param webhookSecret        Signature secret used to verify the X-Verify header on webhooks
  * @param partnerSecret        Optional X-PARTNER-SECRET used for the logout-user API
- * @param jwtPrivateKeyPath    PKCS#8 PEM private key whose public half is registered in the integration portal
+ * @param jwtPrivateKey        PKCS#8 PEM private key contents (for hosts like Render); takes precedence over the path
+ * @param jwtPrivateKeyPath    PKCS#8 PEM private key file whose public half is registered in the integration portal
  * @param wrapPlatform         SDK "wrap-plt" value; "rn" for React Native
  * @param minPaymentSuccessRate Alert threshold for payment_success / payment_initiated
  * @param minAlertSampleSize   Minimum payment_initiated events before the alert can fire
@@ -26,6 +27,7 @@ public record HubbleProperties(
         String appSecret,
         String webhookSecret,
         String partnerSecret,
+        String jwtPrivateKey,
         String jwtPrivateKeyPath,
         String wrapPlatform,
         Double minPaymentSuccessRate,
@@ -39,6 +41,10 @@ public record HubbleProperties(
         jwtPrivateKeyPath = blankToDefault(jwtPrivateKeyPath, "keys/private_key_pkcs8.pem");
         minPaymentSuccessRate = minPaymentSuccessRate == null ? 0.8 : minPaymentSuccessRate;
         minAlertSampleSize = minAlertSampleSize == null ? 5 : minAlertSampleSize;
+    }
+
+    public boolean hasInlinePrivateKey() {
+        return !isBlank(jwtPrivateKey);
     }
 
     public boolean isProduction() {

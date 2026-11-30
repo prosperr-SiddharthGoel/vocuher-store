@@ -35,7 +35,16 @@ public class JwtSigner {
 
     @Autowired
     public JwtSigner(HubbleProperties properties) {
-        this(() -> PemKeys.loadRsaPrivateKey(Path.of(properties.jwtPrivateKeyPath())), properties, Clock.systemUTC());
+        this(() -> loadKey(properties), properties, Clock.systemUTC());
+    }
+
+    /** HUBBLE_JWT_PRIVATE_KEY (PEM text, used on hosted deployments) wins over HUBBLE_JWT_PRIVATE_KEY_PATH. */
+    static RSAPrivateKey loadKey(HubbleProperties properties) {
+        if (properties.hasInlinePrivateKey()) {
+            // Some dashboards store multi-line values with literal "\n"; accept both forms.
+            return PemKeys.parseRsaPrivateKey(properties.jwtPrivateKey().replace("\\n", "\n"));
+        }
+        return PemKeys.loadRsaPrivateKey(Path.of(properties.jwtPrivateKeyPath()));
     }
 
     JwtSigner(Supplier<RSAPrivateKey> keySupplier, HubbleProperties properties, Clock clock) {

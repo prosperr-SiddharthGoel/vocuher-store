@@ -1,0 +1,30 @@
+# Render Blueprint for the backend. In Render: New > Blueprint > pick this repo.
+# Secret values are entered in the Render dashboard (sync: false), never stored here.
+services:
+  - type: web
+    name: voucher-store-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    healthCheckPath: /api/employees
+    autoDeploy: true
+    envVars:
+      - key: HUBBLE_ENV
+        value: staging
+      - key: HUBBLE_SDK_BASE_URL
+        value: https://sdk.dev.myhubble.money
+      - key: HUBBLE_API_BASE_URL
+        value: https://api.dev.myhubble.money
+      - key: HUBBLE_CLIENT_ID
+        sync: false
+      - key: HUBBLE_APP_SECRET
+        sync: false
+      - key: HUBBLE_WEBHOOK_SECRET
+        sync: false
+      - key: HUBBLE_JWT_PRIVATE_KEY
+        sync: false
+      - key: HUBBLE_PARTNER_SECRET
+        sync: false

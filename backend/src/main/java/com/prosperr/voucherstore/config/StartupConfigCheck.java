@@ -26,9 +26,11 @@ public class StartupConfigCheck {
         warnIfMissing("HUBBLE_CLIENT_ID", properties.clientId());
         warnIfMissing("HUBBLE_APP_SECRET", properties.appSecret());
         warnIfMissing("HUBBLE_WEBHOOK_SECRET", properties.webhookSecret());
-        if (!Files.isReadable(Path.of(properties.jwtPrivateKeyPath()))) {
-            log.warn("JWT private key not readable at '{}' (resolved from {}). SDK sessions will fail.",
-                    properties.jwtPrivateKeyPath(), Path.of("").toAbsolutePath());
+        if (properties.hasInlinePrivateKey()) {
+            log.info("JWT private key loaded from HUBBLE_JWT_PRIVATE_KEY");
+        } else if (!Files.isReadable(Path.of(properties.jwtPrivateKeyPath()))) {
+            log.warn("JWT private key not found: set HUBBLE_JWT_PRIVATE_KEY, or put the file at '{}' (resolved from {}). "
+                    + "SDK sessions will fail.", properties.jwtPrivateKeyPath(), Path.of("").toAbsolutePath());
         }
         boolean devSdkHost = properties.sdkBaseUrl().contains(".dev.");
         if (properties.isProduction() == devSdkHost) {
