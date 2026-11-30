@@ -10,6 +10,9 @@ async function request(path, { method = 'GET', body } = {}) {
       headers: {
         Accept: 'application/json',
         ...(body ? { 'Content-Type': 'application/json' } : {}),
+        // When the backend sits behind an ngrok free tunnel (Vercel rewrites /api to it),
+        // this skips ngrok's browser warning page. Harmless for any other backend.
+        'ngrok-skip-browser-warning': 'true',
       },
       body: body ? JSON.stringify(body) : undefined,
       signal: controller.signal,
